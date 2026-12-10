@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "weizhujiao-dl"
 description = "微助教（teachermate）课件下载器：没有下载权限、只能在线预览的课件也能按原名批量保存到本地，支持断点续传与直链三级降级"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.9"
 dependencies = [
     "selenium>=4.10",
@@ -25,6 +26,9 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP :: Browsers",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
 [project.urls]
 Homepage = "https://github.com/ChuXunYu/weizhujiao-dl"
 Repository = "https://github.com/ChuXunYu/weizhujiao-dl"
@@ -38,6 +42,11 @@ packages = ["weizhujiao_dl"]
 
 [tool.setuptools.dynamic]
 version = { attr = "weizhujiao_dl.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 110

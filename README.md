@@ -3,6 +3,7 @@
 > 微助教（teachermate）课件批量下载器：**老师没开「允许学生下载」、网页端只给在线预览的课件，也能按原名批量存到本地。**
 > 断点续传、直链三级降级重试、登录态复用，配一次就能整门课跑完。
 
+[![weizhujiao-dl CI](https://github.com/ChuXunYu/weizhujiao-dl/actions/workflows/ci.yml/badge.svg)](https://github.com/ChuXunYu/weizhujiao-dl/actions/workflows/ci.yml)
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078d4)
 ![python](https://img.shields.io/badge/python-3.9%2B-3776ab)
 ![tests](https://img.shields.io/badge/tests-87%20offline-4c1)
@@ -142,6 +143,7 @@ weizhujiao_dl/
 ├── models.py       Courseware / Outcome / Summary
 └── net.py          requests 会话（Cookie 搬自浏览器）
 tests/              87 个离线用例（含 403→带参、404→改名的完整链路）
+scripts/            CI 工作流本地同步脚本（sync-ci.ps1 / sync-ci.sh）
 ```
 
 设计上刻意做的三件事：
@@ -160,8 +162,7 @@ pip install ruff && ruff check .             # 静态检查
 用例不需要 selenium / requests：`browser.py` 的 selenium 与 `net.py` 的 requests 都是**函数内延迟 import**，
 干净环境（只有标准库）就能跑完全部用例。
 
-> 本项目**不接 CI/CD**：没有 GitHub Actions，也不生成发布产物。测试与检查都在本地手动跑，
-> 需要什么就 `pip install -r requirements.txt`。这样改一行代码不会被流水线拦着，也不会为了跑测试去联网装浏览器。
+> GitHub Actions CI 仅在代码变更时运行纯标准库离线单测、CLI 入口检查与 `ruff`（不安装浏览器或 selenium，文档变更自动跳过）。
 
 覆盖：文件名解析（含已读/未读、编号粘连、中文冒号）、文件名净化（非法字符/超长/Windows 保留名）、
 直链挑选与重写、配置三层合并与校验、下载器（原子写、403/HTML/空文件/连接中断）、
